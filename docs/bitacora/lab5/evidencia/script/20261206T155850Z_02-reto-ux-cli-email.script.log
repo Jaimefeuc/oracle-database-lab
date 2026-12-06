@@ -1,0 +1,33 @@
+
+===== 1. Cálculo previo: 100 000 entradas, ~30 bytes por entrada de hoja, fo máximo de rama 543 =====
+
+ENTRADAS_POR_HOJA_ESTIMADAS HOJAS_ESTIMADAS ALTURA_ESTIMADA
+--------------------------- --------------- ---------------
+			240		417		  2
+
+===== 2. Medida: UX_CLI_EMAIL =====
+
+NAME		   ALTURA ENTRADAS_HOJA      HOJAS	RAMAS ENTRADAS_POR_HOJA BYTES_POR_ENTRADA   PCT_USED
+-------------- ---------- ------------- ---------- ---------- ----------------- ----------------- ----------
+UX_CLI_EMAIL		3	 100000        501	    3		    200 	     35.9	  90
+
+===== 3. Medida: PK_CLIENTE (mismo número de entradas) =====
+
+NAME		   ALTURA ENTRADAS_HOJA      HOJAS	RAMAS ENTRADAS_POR_HOJA BYTES_POR_ENTRADA   PCT_USED
+-------------- ---------- ------------- ---------- ---------- ----------------- ----------------- ----------
+PK_CLIENTE		2	 100000        187	    1		    535 	     14.9	 100
+
+===== 4. Orden de llegada de las claves: el e-mail 'clienteN@...' NO crece con N (orden de texto) =====
+
+ID_CLIENTE EMAIL
+---------- ------------------------------------------------------------------------------------------------------------------------
+    100000 cliente100000@tiendasur.es
+      1000 cliente1000@tiendasur.es
+       100 cliente100@tiendasur.es
+	10 cliente10@tiendasur.es
+	11 cliente11@tiendasur.es
+	 1 cliente1@tiendasur.es
+	 2 cliente2@tiendasur.es
+     99999 cliente99999@tiendasur.es
+	99 cliente99@tiendasur.es
+	 9 cliente9@tiendasur.es
