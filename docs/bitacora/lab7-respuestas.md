@@ -166,5 +166,9 @@ Todas las cifras salen de mis evidencias en `docs/bitacora/lab7/evidencia/` (con
   - Ante «escribe en TEMP», mirar primero la política de la sesión (V$SES_OPTIMIZER_ENV, PB-4 paso 2) antes de tocar la PGA.
 
 ## Parte H · Reflexión
-1. De todo el laboratorio, ¿qué cambio dio más mejora por menos riesgo? Justifícalo con tus números.
-2. Un caso no evaluable (sin ★) que hayas hecho y qué aprendiste de él (opcional, cuenta para la certificación).
+1. **El cambio de más mejora por menos riesgo:** pasar la variable con el tipo de la columna (la V2 de C07 y C17). Fue un único cambio en la aplicación, sin tocar índices, estadísticas ni parámetros, y se puede volver atrás desplegando la V1.
+   - Con la misma carga, la p95 bajó de 352,4 ms a 0,58 ms y las búsquedas atendidas pasaron de 2 485 a 35 557 (`casos/20261206T184724Z_C17_validar.txt`).
+   - Las lecturas por ejecución bajaron de 5 266 a 94 (`casos/20261206T184726Z_C17_observar.txt`).
+
+   Muy cerca queda quitar el disparador heredado de C04: el informe pasó de 23 780 ms a 1 200 ms, con un DROP TRIGGER y sin efectos sobre nadie más.
+2. **Casos sin ★:** no he hecho ninguno en esta entrega. Para preparar el 1Z0-182 haré C10 (bind peeking y Adaptive Cursor Sharing) y C21 (SQL Tuning Advisor). C17 me ha enseñado que ADDM recomendó el asesor cuando la causa real era el tipo de dato, y quiero ver qué propone exactamente.
