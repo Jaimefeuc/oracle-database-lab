@@ -1,0 +1,69 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T18:49:19Z origen=lab7/INC-609_diagnostico
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T18:29:34 scn=8263713
+-- Órdenes (scripts/lab7/incidentes/INC-609_diagnostico.sql):
+-- INC-609 · diagnóstico (PB-4): ¿falta PGA o algo limita la memoria de las sesiones de T6_APP?
+SET LINESIZE 200 PAGESIZE 100 FEEDBACK ON LONG 2000
+ALTER SESSION SET CONTAINER = FREEPDB1;
+COLUMN name FORMAT A24
+COLUMN value FORMAT A20
+COLUMN trigger_name FORMAT A24
+COLUMN triggering_event FORMAT A18
+COLUMN trigger_body FORMAT A100
+COLUMN operation_type FORMAT A16
+PROMPT == Parámetros de memoria de la instancia ==
+SELECT name, value FROM v$parameter WHERE name IN ('workarea_size_policy', 'pga_aggregate_target', 'sort_area_size', 'hash_area_size');
+PROMPT == Áreas de trabajo del informe ejecutado como T6_APP ==
+SELECT w.operation_type, w.policy, w.last_execution, w.optimal_executions, w.onepass_executions, w.multipasses_executions,
+       ROUND(w.estimated_optimal_size / 1024) AS kb_optimo, ROUND(w.last_memory_used / 1024) AS kb_usados,
+       ROUND(w.last_tempseg_size / 1048576, 1) AS mb_temp
+  FROM v$sql_workarea w JOIN v$sql s ON s.sql_id = w.sql_id AND s.child_number = w.child_number
+ WHERE s.sql_text LIKE 'SELECT /* t6_inc609_informe */%';
+PROMPT == Disparadores de inicio de sesión ==
+SELECT owner, trigger_name, triggering_event, status FROM dba_triggers WHERE triggering_event LIKE 'LOGON%' AND owner NOT IN ('SYS', 'SYSTEM');
+SELECT trigger_body FROM dba_triggers WHERE owner = 'T6' AND triggering_event LIKE 'LOGON%';
+EXIT
+-- Salida:
+
+Session altered.
+
+== Parámetros de memoria de la instancia ==
+
+NAME			 VALUE
+------------------------ --------------------
+hash_area_size		 131072
+sort_area_size		 65536
+pga_aggregate_target	 536870912
+workarea_size_policy	 AUTO
+
+4 rows selected.
+
+== Áreas de trabajo del informe ejecutado como T6_APP ==
+
+OPERATION_TYPE	 POLICY     LAST_EXECU OPTIMAL_EXECUTIONS ONEPASS_EXECUTIONS MULTIPASSES_EXECUTIONS  KB_OPTIMO	KB_USADOS    MB_TEMP
+---------------- ---------- ---------- ------------------ ------------------ ---------------------- ---------- ---------- ----------
+SORT (v2)	 MANUAL     18 PASSES			0		   0			  1	  2439	       74	   3
+GROUP BY (HASH)  MANUAL     OPTIMAL			1		   0			  0	  6720	      980	  30
+
+2 rows selected.
+
+== Disparadores de inicio de sesión ==
+
+OWNER																 TRIGGER_NAME		  TRIGGERING_EVENT   STATUS
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------ ------------------ --------
+T6																 TRG_SESION_APLICACION	  LOGON 	     ENABLED
+
+1 row selected.
+
+
+TRIGGER_BODY
+----------------------------------------------------------------------------------------------------
+BEGIN
+  -- «optimización» de 2019 para que los informes no se coman la memoria
+  EXECUTE IMMEDIATE 'ALTER SESSION SET workarea_size_policy = MANUAL';
+  EXECUTE IMMEDIATE 'ALTER SESSION SET sort_area_size = ' || (80 * 1024);
+  EXECUTE IMMEDIATE 'ALTER SESSION SET hash_area_size = ' || (80 * 2048);
+END;
+
+
+1 row selected.
+
