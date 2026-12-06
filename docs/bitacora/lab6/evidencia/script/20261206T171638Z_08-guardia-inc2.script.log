@@ -1,0 +1,9 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:39Z origen=08-guardia-incidente2
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219303
+
++----------------------------------------------------------------------------+
+| TICKET INC-602 · prioridad CRÍTICA · 17:16 UTC                             |
+| Equipo de matrículas: «Desde hace unos minutos ninguna instancia de la     |
+| aplicación conecta. El error dice: ORA-12514. ¿Está caída la base?»        |
++----------------------------------------------------------------------------+
+

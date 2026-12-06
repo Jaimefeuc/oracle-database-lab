@@ -1,0 +1,9 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:50Z origen=08-resolver-sintoma-inc3
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219368
+-- La aplicación intenta entrar por academia_app (bash scripts/ops/app.sh scripts/lab6/08-validar-app.sql):
+Connection failed
+  USER          = app_academia
+  URL           = jdbc:oracle:thin:@//localhost:1521/academia_app
+  Error Message = ORA-28000: The account is locked; login denied.
+https://docs.oracle.com/error-help/db/ora-28000/
+SP2-0640: Not connected

@@ -1,0 +1,10 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:38Z origen=08-resolver-validar-inc1
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219302
+
+SESIONES_BLOQUEADAS
+-------------------
+		  0
+
+ESTUDIANTE_ID ESTADO
+------------- --------------------
+	  101 ACTIVO

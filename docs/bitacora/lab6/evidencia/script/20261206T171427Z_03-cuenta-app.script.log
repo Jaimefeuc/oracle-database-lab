@@ -1,0 +1,30 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:14:27Z origen=03-cuenta-app
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7215530
+== En la raíz: ¿qué prefijo exige Oracle a los usuarios comunes? ==
+
+NAME		     VALUE
+-------------------- ------------
+common_user_prefix   C##
+
+1 row selected.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+== La cuenta es LOCAL (COMMON = NO): solo existe en FREEPDB1 ==
+
+USERNAME       COMMON ACCOUNT_STATUS   DEFAULT_TABL AUTHENTICATION_TYPE
+-------------- ------ ---------------- ------------ -------------------
+APP_ACADEMIA   NO     OPEN	       USERS	    PASSWORD
+
+1 row selected.
+

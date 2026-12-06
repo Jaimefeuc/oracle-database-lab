@@ -1,0 +1,14 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:57Z origen=08-resolver-validar-inc3
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219386
+
+USERNAME      ACCOUNT_STATUS
+------------- ----------------
+PROFILE
+------------------------------------------------------------------------------------------------------------------------
+APP_ACADEMIA  OPEN
+DEFAULT
+
+-- La aplicación intenta entrar por academia_app (bash scripts/ops/app.sh scripts/lab6/08-validar-app.sql):
+USUARIO        SERVICIO       CONTENEDOR ESTUDIANTES
+-------------- -------------- ---------- -----------
+APP_ACADEMIA   academia_app   FREEPDB1         20000
