@@ -1,0 +1,3 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T18:38:26Z origen=t6/base
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T18:29:34 scn=8245265
+Uso: t6 base registrar ETIQUETA SQL_ID [caso]
