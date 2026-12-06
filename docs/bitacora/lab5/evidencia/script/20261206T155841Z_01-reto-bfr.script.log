@@ -1,0 +1,38 @@
+
+===== 1. Lo que dice el diccionario (estadísticas de V004) =====
+
+TABLA	   NUM_ROWS	BLOCKS AVG_ROW_LEN   PCT_FREE  BFR_MEDIO
+-------- ---------- ---------- ----------- ---------- ----------
+CLIENTE      100000	  1517	       102	   10	    65.9
+PEDIDO	    1000000	  5320		32	   10	     188
+
+===== 2. Bfr calculado a mano: bytes útiles del bloque (8192 - cabecera ~100) * (1 - PCTFREE) / AVG_ROW_LEN =====
+
+TABLA	    R_BYTES BFR_TEORICO BLOQUES_TEORICOS BLOQUES_MEDIDOS
+-------- ---------- ----------- ---------------- ---------------
+CLIENTE 	102	     71 	    1409	    1517
+PEDIDO		 32	    227 	    4406	    5320
+
+===== 3. Filas por bloque contadas con DBMS_ROWID.ROWID_BLOCK_NUMBER (mínimo, media y máximo) =====
+
+TABLA	 BLOQUES_CON_FILAS     MINIMO	   MEDIA     MAXIMO	 FILAS
+-------- ----------------- ---------- ---------- ---------- ----------
+PEDIDO		      5220	    2	   191.6	200    1000000
+CLIENTE 	      1477	   22	    67.7	 71	100000
+
+===== 4. Reparto de PEDIDO: cuántos bloques tienen cada número de filas (los 8 valores más frecuentes) =====
+
+FILAS_EN_EL_BLOQUE    BLOQUES
+------------------ ----------
+	       192	 2867
+	       191	 2301
+	       197	   43
+	       196	    7
+		 2	    1
+	       200	    1
+
+===== 5. Longitud real de las filas de PEDIDO: por qué no caben siempre las mismas =====
+
+MIN_BYTES_DATOS MEDIA_BYTES_DATOS MAX_BYTES_DATOS
+--------------- ----------------- ---------------
+	     21 	     25.7	       26
