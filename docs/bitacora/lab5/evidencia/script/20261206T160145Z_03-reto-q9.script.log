@@ -1,0 +1,11 @@
+
+===== 1. Q9 con IX_PED_FECHA tal cual =====
+Q9 ??ltimos 20 (actual)        filas=     20  lecturas l??gicas=      5  f??sicas=    0       .2 ms
+                               plan: COUNT STOPKEY > VIEW > TABLE ACCESS BY INDEX ROWID PEDIDO > INDEX FULL SCAN DESCENDING IX_PED_FECHA
+
+===== 2. Tamaño del índice actual frente a la tabla que tendría que copiar para cubrir SELECT * =====
+
+SEGMENT_NAME           MB     BLOCKS
+-------------- ---------- ----------
+PEDIDO                 42       5376
+IX_PED_FECHA           22       2816

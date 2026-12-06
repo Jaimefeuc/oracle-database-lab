@@ -1,0 +1,10 @@
+===== Antes (tras un checkpoint para partir de cero) =====
+
+MOMENTO 	       ESTIMATED_MTTR ACTUAL_REDO_BLKS TARGET_REDO_BLKS RECOVERY_ESTIMATED_IOS
+---------------------- -------------- ---------------- ---------------- ----------------------
+antes				   25		410789		 663552 		     3
+===== Después del UPDATE de 20 000 filas, sin checkpoint =====
+
+MOMENTO 	       ESTIMATED_MTTR ACTUAL_REDO_BLKS TARGET_REDO_BLKS RECOVERY_ESTIMATED_IOS
+---------------------- -------------- ---------------- ---------------- ----------------------
+despues 			   25		426919		 663552 		   588
