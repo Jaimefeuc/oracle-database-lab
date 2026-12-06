@@ -1,0 +1,23 @@
+
+===== 1. Lo que hay en los datos: apellidos compuestos con mayúscula inicial y teléfonos que empiezan por 6 =====
+
+EMPIEZAN_600 APELLIDOS_IGUAL_GIL PRIMER_APELLIDO_GIL SEGUNDO_APELLIDO_GIL
+------------ ------------------- ------------------- --------------------
+         981                   0                   0                 6121
+
+===== 2. Consulta del PR, tal cual (función sobre las dos columnas y OR) =====
+PR tal cual                    filas=    981  lecturas l??gicas=   1487  f??sicas=    0     34.4 ms
+                               plan: TABLE ACCESS FULL CLIENTE
+
+===== 3. Reescrita: columnas desnudas (LIKE con prefijo, igualdad con el dato tal como se guarda) y OR como UNION ALL =====
+reescrita (OR en el WHERE)     filas=    981  lecturas l??gicas=    722  f??sicas=    0      6.9 ms
+                               plan: TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > BITMAP CONVERSION TO ROWIDS > BITMAP OR > BITMAP CONVERSION FROM ROWIDS > INDEX RANGE SCAN IX_CLI_APELLIDOS > BITMAP CONVERSION FROM ROWIDS > SORT ORDER BY > INDEX RAN
+GE SCAN IX_CLI_TELEFONO
+reescrita (UNION ALL)          filas=    981  lecturas l??gicas=    987  f??sicas=    0      3.6 ms
+                               plan: UNION-ALL > TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > INDEX RANGE SCAN IX_CLI_TELEFONO > TABLE ACCESS BY INDEX ROWID BATCHED CLIENTE > INDEX RANGE SCAN IX_CLI_APELLIDOS
+
+===== 4. Limpieza: los índices temporales se borran (lo que se quiera conservar entra por migración) =====
+
+INDICES_CLIENTE
+---------------
+              3
