@@ -1,0 +1,40 @@
+== 1. Docker ==
+Cliente 29.9.2 / Motor 29.9.2
+== 2. Imagen y digest ==
+REPOSITORY                                    TAG       DIGEST                                                                    IMAGE ID       CREATED       SIZE
+container-registry.oracle.com/database/free   latest    sha256:f5a1791bf5628fd1a97e07584ff5ac5537da5021c23e70f5083f48c8fcd6476e   f5a1791bf562   5 weeks ago   6.72GB
+== 3. Contenedor ==
+oralab-26ai  Up 22 minutes (healthy)  0.0.0.0:1521->1521/tcp, [::]:1521->1521/tcp, 0.0.0.0:8181->8181/tcp, [::]:8181->8181/tcp
+== 4. Volumen persistente ==
+DRIVER    VOLUME NAME
+local     oralab-26ai-data
+== 5. Base de datos lista (debe ser 1 o mas) ==
+1
+== 6. Entornos de negocio ==
+
+OWNER
+--------------------------------------------------------------------------------
+    TABLAS
+----------
+ADMIN_ACADEMIA
+	 3
+
+ADMIN_CLINICA
+	 3
+
+ADMIN_FINTECH
+	 2
+
+ADMIN_LOGISTICA
+	 3
+
+ADMIN_RETAIL
+	 3
+
+
+== 7. Java ==
+openjdk version "21.0.13.1" 2026-11-17
+== 8. SQLcl ==
+SQLcl: Release 26.3.1.0 Production Build: 26.3.1.301.1413
+== 9. Secretos fuera de Git ==
+OK: config/.env esta ignorado por Git

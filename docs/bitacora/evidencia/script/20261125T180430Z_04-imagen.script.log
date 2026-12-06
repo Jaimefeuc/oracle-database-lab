@@ -1,0 +1,87 @@
+== Descarga o confirmacion de la imagen ==
+latest: Pulling from database/free
+3e2dafe7b9cc: Pulling fs layer
+962c4b0dd8c2: Pulling fs layer
+497b57fa4d7f: Pulling fs layer
+87e4f9760943: Pulling fs layer
+ef21fe41ebc1: Pulling fs layer
+c5f923b5db01: Pulling fs layer
+482f97b254a7: Pulling fs layer
+61a2f9f3c2aa: Pulling fs layer
+ed7f7f5b65df: Pulling fs layer
+8cf102412dfb: Pulling fs layer
+e8b1dd0ea0e1: Pulling fs layer
+dca363177a5e: Pulling fs layer
+0296582eeca7: Pulling fs layer
+4c555fb2b09f: Pulling fs layer
+bd9ddc54bea9: Pulling fs layer
+26ec8638b4f1: Pulling fs layer
+997e22fac2ba: Pulling fs layer
+4c6b385e71d9: Pulling fs layer
+886ecf80b75b: Pulling fs layer
+f81588dcede7: Pulling fs layer
+ea3bc46e602f: Pulling fs layer
+6906b6050e19: Pulling fs layer
+c570216a1684: Pulling fs layer
+e78166e571b1: Pulling fs layer
+35d3eee47923: Pulling fs layer
+1bd1621da2ed: Pulling fs layer
+497b57fa4d7f: Download complete
+1bd1621da2ed: Download complete
+4c555fb2b09f: Download complete
+bd9ddc54bea9: Download complete
+87e4f9760943: Download complete
+26ec8638b4f1: Download complete
+ef21fe41ebc1: Download complete
+997e22fac2ba: Download complete
+c5f923b5db01: Download complete
+482f97b254a7: Download complete
+61a2f9f3c2aa: Download complete
+886ecf80b75b: Download complete
+4c6b385e71d9: Download complete
+ea3bc46e602f: Download complete
+ed7f7f5b65df: Download complete
+6906b6050e19: Download complete
+8cf102412dfb: Download complete
+962c4b0dd8c2: Download complete
+35d3eee47923: Download complete
+e8b1dd0ea0e1: Download complete
+c570216a1684: Download complete
+0296582eeca7: Download complete
+e78166e571b1: Download complete
+dca363177a5e: Download complete
+3e2dafe7b9cc: Download complete
+3e2dafe7b9cc: Pull complete
+482f97b254a7: Pull complete
+26ec8638b4f1: Pull complete
+4c6b385e71d9: Pull complete
+dca363177a5e: Pull complete
+f81588dcede7: Download complete
+6906b6050e19: Pull complete
+35d3eee47923: Pull complete
+f81588dcede7: Pull complete
+1bd1621da2ed: Pull complete
+886ecf80b75b: Pull complete
+e78166e571b1: Pull complete
+497b57fa4d7f: Pull complete
+4c555fb2b09f: Pull complete
+61a2f9f3c2aa: Pull complete
+c570216a1684: Pull complete
+bd9ddc54bea9: Pull complete
+e8b1dd0ea0e1: Pull complete
+87e4f9760943: Pull complete
+997e22fac2ba: Pull complete
+ed7f7f5b65df: Pull complete
+0296582eeca7: Pull complete
+ef21fe41ebc1: Pull complete
+c5f923b5db01: Pull complete
+ea3bc46e602f: Pull complete
+8cf102412dfb: Pull complete
+962c4b0dd8c2: Pull complete
+Digest: sha256:f5a1791bf5628fd1a97e07584ff5ac5537da5021c23e70f5083f48c8fcd6476e
+Status: Downloaded newer image for container-registry.oracle.com/database/free:latest
+container-registry.oracle.com/database/free:latest
+
+== Imagen local y su digest (version exacta instalada) ==
+REPOSITORY                                    TAG       DIGEST                                                                    IMAGE ID       CREATED       SIZE
+container-registry.oracle.com/database/free   latest    sha256:f5a1791bf5628fd1a97e07584ff5ac5537da5021c23e70f5083f48c8fcd6476e   f5a1791bf562   5 weeks ago   6.72GB
