@@ -1,0 +1,9 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:56Z origen=08-resolver-intervenir-inc3
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219379
+Sentencia: (en FREEPDB1) ALTER USER app_academia ACCOUNT UNLOCK;
+
+Session altered.
+
+
+User altered.
+

@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:46Z origen=08-resolver-intervenir-inc2
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219332
+Sentencias: (en FREEPDB1) EXEC DBMS_SERVICE.START_SERVICE('academia_app'); ALTER PLUGGABLE DATABASE FREEPDB1 SAVE STATE;
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Pluggable database altered.
+

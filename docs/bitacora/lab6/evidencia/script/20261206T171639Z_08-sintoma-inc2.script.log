@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E036 hora=2026-12-06T17:16:39Z origen=08-resolver-sintoma-inc2
+== EVIDENCIA contenedor=7f385314d083 dbid=1518998245 arranque=2026-12-06T17:14:15 scn=7219304
+-- La aplicación intenta entrar por academia_app (bash scripts/ops/app.sh scripts/lab6/08-validar-app.sql):
+Connection failed
+  USER          = app_academia
+  URL           = jdbc:oracle:thin:@//localhost:1521/academia_app
+  Error Message = ORA-12514: Cannot connect to database. Service academia_app is not registered with the listener at host localhost port 1521. (CONNECTION_ID=1/Z6U611Rq2uW41EE/f7Jw==)
+https://docs.oracle.com/error-help/db/ora-12514/
+SP2-0640: Not connected
+-- Lo que anuncia el listener (lsnrctl status):
+Service "freepdb1" has 1 instance(s).
+  Instance "FREE", status READY, has 1 handler(s) for this service...
