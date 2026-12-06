@@ -1,0 +1,6 @@
+===== Privilegios de objeto de C##OPS_RO antes =====
+===== Después: lectura del alert log concedida (solo SELECT, sigue siendo una cuenta de solo lectura) =====
+
+GRANTEE      TABLE_NAME 	  PRIVILEGE  COM
+------------ -------------------- ---------- ---
+C##OPS_RO    V_$DIAG_ALERT_EXT	  SELECT     YES
